@@ -91,10 +91,6 @@ public class Main extends JFrame {
 		btn2.setForeground(SystemColor.text);
 		btn2.setBackground(SystemColor.textInactiveText);
 		btn2.setFont(new Font("Dialog", Font.BOLD, 17));
-		btn2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-			}
-		});
 		btn2.setBounds(141, 371, 120, 65);
 		contentPane.add(btn2);
 
@@ -141,11 +137,6 @@ public class Main extends JFrame {
 		contentPane.add(btn8);
 
 		JButton btn9 = new JButton("9");
-		btn9.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-			}
-		});
 		btn9.setForeground(SystemColor.text);
 		btn9.setBackground(SystemColor.textInactiveText);
 		btn9.setFont(new Font("Dialog", Font.BOLD, 17));
@@ -169,10 +160,6 @@ public class Main extends JFrame {
 		JButton btnDiv = new JButton("/");
 		btnDiv.setForeground(SystemColor.text);
 		btnDiv.setBackground(SystemColor.controlShadow);
-		btnDiv.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		btnDiv.setFont(new Font("Dialog", Font.BOLD, 17));
 		btnDiv.setBounds(377, 244, 80, 65);
 		contentPane.add(btnDiv);
@@ -180,10 +167,6 @@ public class Main extends JFrame {
 		JButton btnMlt = new JButton("*");
 		btnMlt.setForeground(SystemColor.text);
 		btnMlt.setBackground(SystemColor.controlShadow);
-		btnMlt.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
 		btnMlt.setFont(new Font("Dialog", Font.BOLD, 17));
 		btnMlt.setBounds(377, 308, 80, 65);
 		contentPane.add(btnMlt);
@@ -206,8 +189,22 @@ public class Main extends JFrame {
 		btnClear.setForeground(SystemColor.text);
 		btnClear.setFont(new Font("Dialog", Font.BOLD, 17));
 		btnClear.setBackground(SystemColor.controlShadow);
-		btnClear.setBounds(141, 525, 197, 65);
+		btnClear.setBounds(260, 497, 197, 65);
 		contentPane.add(btnClear);
+
+		JButton btnOpenParenth = new JButton("(");
+		btnOpenParenth.setForeground(SystemColor.text);
+		btnOpenParenth.setFont(new Font("Dialog", Font.BOLD, 17));
+		btnOpenParenth.setBackground(SystemColor.textInactiveText);
+		btnOpenParenth.setBounds(22, 497, 120, 65);
+		contentPane.add(btnOpenParenth);
+
+		JButton btnCloseParenth = new JButton(")");
+		btnCloseParenth.setForeground(SystemColor.text);
+		btnCloseParenth.setFont(new Font("Dialog", Font.BOLD, 17));
+		btnCloseParenth.setBackground(SystemColor.textInactiveText);
+		btnCloseParenth.setBounds(141, 497, 120, 65);
+		contentPane.add(btnCloseParenth);
 
 		// Box afisare
 		JTextArea textArea = new JTextArea();
@@ -239,15 +236,16 @@ public class Main extends JFrame {
 
 		ActionListener myAction = e -> {
 			String btn = getButtonName(e);
-			String ints = "1234567890"; 
+			String ints = "1234567890";
 			try {
-				Exception pressClear = new Exception("Press \"Clear\" before entering new expression"); 
-				String textAreaContent = textArea.getText();	
+				Exception pressClear = new Exception("Press \"Clear\" before entering new expression");
+				String textAreaContent = textArea.getText();
 				if (btn.equals("=")) {
-					if (textAreaContent.contains("=")) {		//caz: apas egal cand este deja un rezultat afisat -> trebuie sa apas clear
+					if (textAreaContent.contains("=")) { // caz: apas egal cand este deja un rezultat afisat -> trebuie
+															// sa apas clear
 						throw pressClear;
 					}
-					//Calcul expresie
+					// Calcul expresie
 					Expression exp = new ExpressionBuilder(textAreaContent).build();
 
 					ValidationResult expValidity = exp.validate();
@@ -262,20 +260,22 @@ public class Main extends JFrame {
 
 					textArea.append(" = " + df.format(result));
 
-				} else if (btn == "Clear") {				//functionalitate buton clear
+				} else if (btn == "Clear") { // functionalitate buton clear
 					textArea.setText("");
 					errorMessageBox.setText("");
 
-				} else if (ints.contains(btn) && textAreaContent.contains("=")){	//daca afisez un rezultat dar apas o cifra -> clear + cifra
-					textArea.setText(btn);											//= prima cifra din noul calcul
+				} else if (ints.contains(btn) && textAreaContent.contains("=")) {
+					errorMessageBox.setText(""); // daca afisez un rezultat dar apas o cifra ->
+					textArea.setText(btn); // clear iar dupa, cifra apasata = prima cifra din noul calcul
 				} else {
-					if (textAreaContent.contains("=")) {							
+					if (textAreaContent.contains("=")) {
 						throw pressClear;
 					}
-					textArea.append(btn);				//functionalitate basic de adaugare a butonului apasat in textArea
+					textArea.append(btn); // functionalitate basic de adaugare a butonului apasat in textArea
 				}
 			} catch (Exception exception) {
 				errorMessageBox.setText("Error: " + exception.getMessage());
+
 			}
 		};
 
@@ -296,5 +296,7 @@ public class Main extends JFrame {
 		btnMlt.addActionListener(myAction);
 		btnDot.addActionListener(myAction);
 		btnEq.addActionListener(myAction);
+		btnOpenParenth.addActionListener(myAction);
+		btnCloseParenth.addActionListener(myAction);
 	}
 }
