@@ -227,6 +227,7 @@ public class Main extends JFrame {
 
 		// Box afisare erori
 		JTextArea errorMessageBox = new JTextArea();
+		errorMessageBox.setFont(new Font("Dialog", Font.PLAIN, 15));
 		errorMessageBox.setLineWrap(true); // setez lineWrap
 		errorMessageBox.setWrapStyleWord(true); // mut lineWrap pe wordWrap
 		errorMessageBox.setForeground(new Color(255, 0, 0));
